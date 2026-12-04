@@ -222,32 +222,32 @@ Kifaru-SOC-Lab/
 │
 ├── dashboard/
 │   ├── app.py
-│   ├── kifaru.db
+│   ├── .env.example
 │   └── templates/
 │       └── index.html
 │
 ├── detections/
-│   ├── kifaru_detect.py
+│   ├── Rule-006/
+│   ├── Rule-007/
 │   ├── kifaru-login-detect.py
 │   ├── kifaru-network-detect.py
-│   ├── Rule-006/
-│   └── Rule-007/
+│   └── kifaru_detect.py
 │
 ├── documentation/
-│   ├── network-architecture.md
 │   ├── detection-rules.md
-│   └── evidence-and-incident-response.md
+│   ├── evidence-and-incident-response.md
+│   └── network-architecture.md
 │
 ├── evidence/
+│   ├── integrity manifests
+│   └── detection evidence scripts
 │
 ├── incident-reports/
+│   └── incident investigation reports
 │
-├── firewall/
-├── logs/
-├── network/
-├── screenshots/
-├── scripts/
-└── web-server/
+├── .gitattributes
+├── .gitignore
+└── README.md
 ```
 
 ## 8. Skills Demonstrated
