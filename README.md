@@ -161,6 +161,8 @@ Windows maintains project copies for documentation, version control and portfoli
 
 ## 4. SOC Monitoring Dashboard
 
+![Kifaru SOC Dashboard](screenshots/dashboard-overview.png)
+
 Kifaru includes a Flask-based SOC monitoring dashboard hosted on the Windows machine.
 
 The dashboard provides a central view of security alerts submitted by the detection scripts.
