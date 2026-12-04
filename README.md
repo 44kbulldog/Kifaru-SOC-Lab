@@ -22,6 +22,10 @@ The lab demonstrates how a SOC analyst can:
 - Document incidents and investigation findings.
 - Present security events through a monitoring dashboard.
 
+## SOC Dashboard
+
+![Kifaru SOC Dashboard](screenshots/dashboard-overview.png)
+
 ## 2. Lab Environment
 
 The environment consists of:
@@ -160,8 +164,6 @@ The detection scripts operate across the lab systems:
 Windows maintains project copies for documentation, version control and portfolio presentation.
 
 ## 4. SOC Monitoring Dashboard
-
-![Kifaru SOC Dashboard](screenshots/dashboard-overview.png)
 
 Kifaru includes a Flask-based SOC monitoring dashboard hosted on the Windows machine.
 
