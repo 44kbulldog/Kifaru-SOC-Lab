@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kifaru SOC | Security Operations Center</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+
+        .header {
+            border-bottom: 1px solid #263244;
+            padding: 24px 0;
+            background: #0f172a;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            border: 2px solid #38bdf8;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #38bdf8;
+            font-size: 18px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            margin: 4px 0 0;
+            color: #94a3b8;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        /* MAIN */
+
+        main {
+            padding: 35px 0 60px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .section-title span {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        /* ALERT CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 10px;
+            padding: 20px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+        }
+
+        .card-label {
+            color: #94a3b8;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        .card-rule {
+            margin-top: 12px;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .total {
+            border-top: 3px solid #38bdf8;
+        }
+
+        .http {
+            border-top: 3px solid #f59e0b;
+        }
+
+        .ssh {
+            border-top: 3px solid #ef4444;
+        }
+
+        .scan {
+            border-top: 3px solid #a855f7;
+        }
+
+        .web {
+            border-top: 3px solid #f97316;
+        }
+
+        .login {
+            border-top: 3px solid #dc2626;
+        }
+
+        .connection {
+            border-top: 3px solid #06b6d4;
+        }
+
+        .process {
+            border-top: 3px solid #eab308;
+        }
+
+        /* TABLE */
+
+        .panel {
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 20px;
+            border-bottom: 1px solid #263244;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .panel-header span {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th {
+            background: #0f172a;
+            color: #94a3b8;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 14px 16px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-top: 1px solid #1e293b;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        tr:hover td {
+            background: #172033;
+        }
+
+        .rule {
+            font-weight: 600;
+            color: #38bdf8;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: #172033;
+            color: #fbbf24;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #475569;
+            font-size: 11px;
+            padding: 20px 0 35px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: 94%;
+            }
+
+            .header-content {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .brand h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+
+            <div class="brand">
+                <div class="logo">KS</div>
+
+                <div>
+                    <h1>KIFARU SOC</h1>
+                    <p>SECURITY OPERATIONS CENTER</p>
+                </div>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                Monitoring Active
+            </div>
+
+        </div>
+    </div>
+</header>
+
+
+<main>
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Detection Overview</h2>
+            <span>Rules 001–007</span>
+        </div>
+
+
+        <div class="cards">
+
+            <div class="card total">
+                <div class="card-label">Total Alerts</div>
+                <div class="card-value">{{ total_alerts }}</div>
+                <div class="card-rule">All detection rules</div>
+            </div>
+
+
+            <div class="card http">
+                <div class="card-label">HTTP 404</div>
+                <div class="card-value">{{ http_alerts }}</div>
+                <div class="card-rule">KIFARU-001</div>
+            </div>
+
+
+            <div class="card ssh">
+                <div class="card-label">SSH Failures</div>
+                <div class="card-value">{{ ssh_alerts }}</div>
+                <div class="card-rule">KIFARU-002</div>
+            </div>
+
+
+            <div class="card scan">
+                <div class="card-label">Port Scans</div>
+                <div class="card-value">{{ network_alerts }}</div>
+                <div class="card-rule">KIFARU-003</div>
+            </div>
+
+
+            <div class="card web">
+                <div class="card-label">Web Attacks</div>
+                <div class="card-value">{{ webattack_alerts }}</div>
+                <div class="card-rule">KIFARU-004</div>
+            </div>
+
+
+            <div class="card login">
+                <div class="card-label">Login Brute Force</div>
+                <div class="card-value">{{ login_alerts }}</div>
+                <div class="card-rule">KIFARU-005</div>
+            </div>
+
+
+            <div class="card connection">
+                <div class="card-label">External Connections</div>
+                <div class="card-value">{{ connection_alerts }}</div>
+                <div class="card-rule">KIFARU-006</div>
+            </div>
+
+
+            <div class="card process">
+                <div class="card-label">Process Network</div>
+                <div class="card-value">{{ process_alerts }}</div>
+                <div class="card-rule">KIFARU-007</div>
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h2>Recent Security Alerts</h2>
+                <span>LIVE EVENT LOG</span>
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Detection Rule</th>
+                            <th>Source IP</th>
+                            <th>Target IP</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for alert in alerts %}
+
+                        <tr>
+
+                            <td>{{ alert[0] }}</td>
+
+                            <td class="rule">
+                                {{ alert[1] }}
+                            </td>
+
+                            <td>
+                                {{ alert[2] or "-" }}
+                            </td>
+
+                            <td>
+                                {{ alert[3] or "-" }}
+                            </td>
+
+                            <td>
+                                <span class="status-badge">
+                                    {{ alert[4] }}
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="empty">
+                                No security alerts recorded yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer>
+    KIFARU SOC LAB &nbsp;|&nbsp; Centralized Security Monitoring
+</footer>
+
+<script>
+    // Automatically refresh the dashboard every 5 seconds.
+    setInterval(function () {
+        window.location.reload();
+    }, 5000);
+</script>
+
+</body>
+</html>
