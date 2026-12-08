@@ -78,7 +78,7 @@ The available evidence does not establish the source user's intent or prove that
 
 **Original SHA-256 hash:**
 
-`1c67b391e319137165a144c987b3ce7c6fddd8009e80654c68b9a464c61252`
+`1C67B391E319137165A144C987B3CE7C6FDDD8809E8A80654C68B9A464C61252`
 
 The evidence was transferred from Debian to Windows using a USB drive. SHA-256 verification confirmed that both copies matched.
 
