@@ -22,6 +22,10 @@ The lab demonstrates how a SOC analyst can:
 - Document incidents and investigation findings.
 - Present security events through a monitoring dashboard.
 
+## SOC Dashboard
+
+![Kifaru SOC Dashboard](screenshots/dashboard-overview.png)
+
 ## 2. Lab Environment
 
 The environment consists of:
@@ -228,7 +232,9 @@ Kifaru-SOC-Lab/
 │
 ├── detections/
 │   ├── Rule-006/
+│   │   └── kifaru-detect-006.ps1
 │   ├── Rule-007/
+│   │   └── kifaru-detect-007.ps1
 │   ├── kifaru-login-detect.py
 │   ├── kifaru-network-detect.py
 │   └── kifaru_detect.py
@@ -244,6 +250,9 @@ Kifaru-SOC-Lab/
 │
 ├── incident-reports/
 │   └── incident investigation reports
+│
+├── screenshots/
+│   └── dashboard-overview.png
 │
 ├── .gitattributes
 ├── .gitignore
